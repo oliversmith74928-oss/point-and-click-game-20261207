@@ -1,0 +1,71 @@
+/* The Lighthouse Keeper's Last Light — painted dusk palette, DOM HUD over the canvas. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0b1026; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f3e9c8;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#stage { position: relative; width: 1280px; height: 800px; max-width: 100vw; max-height: 100vh; }
+#scene { display: block; width: 100%; height: 100%; cursor: default; }
+#scene.look { cursor: crosshair; }
+#scene.use { cursor: pointer; }
+#scene.walk { cursor: pointer; }
+
+#title-card {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  background: rgba(8, 12, 34, 0.55); text-align: center; padding: 40px;
+}
+#title-card h1 {
+  font-size: 44px; letter-spacing: 1px; color: #ffd98a;
+  text-shadow: 0 2px 18px rgba(255, 190, 80, 0.55), 0 2px 4px #000;
+}
+#title-card p { font-size: 19px; color: #e8dcb4; max-width: 640px; line-height: 1.5; }
+#title-card .hint { font-size: 14px; color: #b9ad84; }
+#title-card button, #ending button {
+  font-family: inherit; font-size: 20px; padding: 12px 34px; cursor: pointer;
+  color: #1c1408; background: linear-gradient(#ffe6a3, #e8b64c);
+  border: 2px solid #8a6a24; border-radius: 8px;
+}
+#title-card button:hover, #ending button:hover { filter: brightness(1.1); }
+
+#dialogue {
+  position: absolute; left: 24px; right: 24px; bottom: 96px;
+  background: rgba(12, 16, 40, 0.88); border: 2px solid #c9a44a; border-radius: 10px;
+  padding: 12px 18px; font-size: 19px; line-height: 1.45; min-height: 64px;
+}
+#speaker { color: #ffd98a; font-weight: bold; margin-right: 10px; }
+#dialogue.hint-line { border-color: #7fa8c9; }
+
+#inventory {
+  position: absolute; left: 24px; right: 24px; bottom: 18px; height: 62px;
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(12, 16, 40, 0.82); border: 2px solid #6b5a2e; border-radius: 10px;
+  padding: 6px 14px;
+}
+.inv-label { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #c9a44a; }
+#slots { display: flex; gap: 10px; }
+.slot {
+  width: 100px; height: 46px; display: flex; align-items: center; gap: 7px;
+  background: #1d2447; border: 2px solid #4a5588; border-radius: 8px;
+  padding: 0 8px; font-size: 14px; cursor: pointer; user-select: none;
+}
+.slot.selected { border-color: #ffd98a; background: #3a2f14; box-shadow: 0 0 10px rgba(255, 217, 138, 0.6); }
+.slot .glyph { font-size: 22px; }
+.slot.empty { opacity: 0.45; cursor: default; }
+
+#toast {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  background: rgba(12, 16, 40, 0.9); border: 1px solid #c9a44a; border-radius: 8px;
+  padding: 8px 18px; font-size: 16px; color: #ffe6a3;
+}
+#ending {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+  background: rgba(8, 12, 34, 0.72); text-align: center; padding: 40px;
+}
+#ending h2 { font-size: 40px; color: #ffd98a; text-shadow: 0 2px 16px rgba(255, 190, 80, 0.6); }
+#ending p { font-size: 19px; max-width: 620px; line-height: 1.6; color: #e8dcb4; }
+.hidden { display: none !important; }
